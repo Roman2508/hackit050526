@@ -1,0 +1,307 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cream: #f5f0e8;
+  --dark: #1a1612;
+  --sepia: #2e2519;
+  --gold: #c9a84c;
+  --gold-lt: #e8c96a;
+  --rust: #a03820;
+  --muted: #8a7d6a;
+  --border: #d4c9b4;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Crimson Text", serif;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--dark);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* header */
+.site-header {
+  background-color: var(--dark);
+  color: var(--cream);
+  padding: 3.5rem 2rem 0;
+  text-align: center;
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.header-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.header-inner h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.header-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.header-tape {
+  background-color: var(--gold);
+  color: var(--dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2rem;
+  padding: 0.55rem 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.tape-track {
+  display: flex;
+  gap: 3rem;
+  white-space: nowrap;
+  width: max-content;
+  animation: tape-scroll 20s linear infinite;
+}
+
+@keyframes tape-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* films */
+.films-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background-color: var(--border);
+  max-width: 1400px;
+  margin: 2px auto;
+}
+
+.film-card {
+  background-color: var(--cream);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  transition: all 0.3s ease;
+}
+
+.film-card:hover {
+  z-index: 10;
+  transform: scale(1.005);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+}
+
+.card-image-wrap {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--dark);
+  height: 360px;
+}
+
+.card-image-wrap img {
+  height: 100%;
+  width: auto;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.6rem 1.8rem 2rem;
+  border-top: 3px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+}
+
+.genre-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.18rem;
+  color: var(--rust);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.year-tag {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.film-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--sepia);
+  letter-spacing: -0.01em;
+}
+
+.film-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.film-director {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted);
+}
+
+.film-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--sepia);
+}
+
+.film-link {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dark);
+  border-bottom: 1.5px solid var(--gold);
+  padding-bottom: 2px;
+  transition: all 0.2s linear;
+  width: fit-content;
+}
+
+.film-link:hover {
+  color: var(--rust);
+  border-color: var(--rust);
+}
+
+/* film detail */
+.film-detail {
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 0 2rem 4rem;
+}
+
+.film-detail-hero {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  align-items: start;
+}
+
+.film-detail-poster {
+  position: sticky;
+  top: 2rem;
+}
+
+.film-detail-poster img {
+  width: 100%;
+  display: block;
+  border: 3px solid var(--border);
+  box-shadow: 6px 6px 0 var(--gold);
+  filter: sepia(10%) contrast(1.05);
+}
+
+.film-detail-intro h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--sepia);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 0.5rem;
+}
+
+.film-detail-intro p {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+
+.film-info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.film-info-table th,
+.film-info-table td {
+  padding: 0.7rem, 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.film-info-table th {
+  font-weight: 600;
+  color: var(--rust);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: 35%;
+}
+
+.film-section {
+  margin: 2.5rem 0;
+}
+
+.film-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--sepia);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 0.5rem;
+}
+
+.film-awards-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.film-awards-list li {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--sepia);
+  padding: 0.6rem 1rem 0.6rem 1.4rem;
+  border-left: 3px solid var(--gold);
+  line-height: 1.5;
+}
+
+.film-awards-list li::before {
+  content: "★ ";
+  color: var(--gold);
+  font-size: 1.2em;
+}
