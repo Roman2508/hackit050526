@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Порівняння фільмів — Кінотека</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="DB.js" defer></script>
+    <script src="storage.js" defer></script>
+    <script src="compare.js" defer></script>
+  </head>
+  <body>
+    <header class="film-page-header">
+      <div class="header-inner">
+        <a class="back-link" href="index.html">← Повернутись до Кінотеки</a>
+        <span class="header-label">Інструмент</span>
+        <h1>Порівняння</h1>
+        <span class="header-sub">Оберіть два фільми щоб порівняти</span>
+      </div>
+      <div class="header-tape">
+        <div class="tape-track" id="tape-track"></div>
+      </div>
+    </header>
+
+    <main class="compare-page">
+      <!-- Два селекти вибору фільмів -->
+      <div class="compare-selects">
+        <div class="compare-select-wrap">
+          <label class="compare-select-label" for="select-a">Фільм A</label>
+          <select class="compare-select" id="select-a">
+            <option value="">— Оберіть фільм —</option>
+          </select>
+        </div>
+
+        <div class="compare-vs">VS</div>
+
+        <div class="compare-select-wrap">
+          <label class="compare-select-label" for="select-b">Фільм B</label>
+          <select class="compare-select" id="select-b">
+            <option value="">— Оберіть фільм —</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Постери (з'являються після вибору) -->
+      <div class="compare-posters" id="compare-posters" hidden>
+        <div class="compare-poster-wrap" id="poster-a"></div>
+        <div class="compare-poster-spacer"></div>
+        <div class="compare-poster-wrap" id="poster-b"></div>
+      </div>
+
+      <!-- Таблиця порівняння -->
+      <div class="compare-table-wrap" id="compare-table-wrap" hidden>
+        <table class="compare-table" id="compare-table"></table>
+      </div>
+
+      <!-- Підказка якщо нічого не вибрано -->
+      <div class="compare-hint" id="compare-hint">
+        <p>Оберіть два фільми вище — і тут з'явиться детальне порівняння</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        © 2025 Особиста Кінотека &nbsp;·&nbsp;
+        <a href="index.html" style="color: var(--gold); text-decoration: none">
+          ← На головну
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>
